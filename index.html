@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rithu 🌷</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #AEE2FF;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── SKY & SCENE ── */
+  .scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 520px;
+    background: linear-gradient(180deg, #AEE2FF 0%, #FFD6A5 60%, #FFBD80 100%);
+    overflow: hidden;
+  }
+
+  /* Sun */
+  .sun {
+    position: absolute;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFE066 30%, #FFB347 100%);
+    top: 60px; right: 120px;
+    box-shadow: 0 0 60px 20px rgba(255,200,80,0.35);
+    animation: sunFloat 6s ease-in-out infinite;
+  }
+  @keyframes sunFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* Clouds */
+  .cloud {
+    position: absolute;
+    background: #fff;
+    border-radius: 50px;
+    opacity: 0.88;
+    animation: drift linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .cloud-1 { width: 120px; height: 38px; top: 70px; left: -130px; animation-duration: 28s; animation-delay: 0s; }
+  .cloud-1::before { width: 60px; height: 60px; top: -28px; left: 18px; }
+  .cloud-1::after  { width: 42px; height: 42px; top: -18px; left: 56px; }
+
+  .cloud-2 { width: 90px; height: 28px; top: 120px; left: -100px; animation-duration: 36s; animation-delay: -12s; opacity: 0.75; }
+  .cloud-2::before { width: 44px; height: 44px; top: -20px; left: 14px; }
+  .cloud-2::after  { width: 32px; height: 32px; top: -12px; left: 42px; }
+
+  .cloud-3 { width: 150px; height: 45px; top: 45px; left: -160px; animation-duration: 44s; animation-delay: -20s; }
+  .cloud-3::before { width: 70px; height: 70px; top: -32px; left: 22px; }
+  .cloud-3::after  { width: 50px; height: 50px; top: -22px; left: 72px; }
+
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(100vw + 200px)); }
+  }
+
+  /* Grass hill */
+  .grass-hill {
+    position: absolute;
+    bottom: 0; left: -5%; width: 110%;
+    height: 42%;
+    background: #8FD694;
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  }
+
+  /* Fence */
+  .fence {
+    position: absolute;
+    bottom: 38%;
+    left: 5%;
+    display: flex;
+    gap: 0;
+    z-index: 5;
+  }
+  .fence-post {
+    width: 10px; height: 54px;
+    background: #C8A97A;
+    border-radius: 3px 3px 1px 1px;
+    margin-right: 22px;
+    position: relative;
+  }
+  .fence-post::before {
+    content: '';
+    position: absolute;
+    top: 12px; left: -14px;
+    width: 44px; height: 7px;
+    background: #D4B88A;
+    border-radius: 3px;
+  }
+  .fence-post::after {
+    content: '';
+    position: absolute;
+    top: 28px; left: -14px;
+    width: 44px; height: 7px;
+    background: #D4B88A;
+    border-radius: 3px;
+  }
+
+  /* Barn */
+  .barn {
+    position: absolute;
+    bottom: 36%;
+    right: 8%;
+    z-index: 4;
+  }
+  .barn-body {
+    width: 100px; height: 70px;
+    background: #D95B5B;
+    border-radius: 4px;
+    position: relative;
+  }
+  .barn-door {
+    width: 28px; height: 36px;
+    background: #8B3A3A;
+    border-radius: 3px 3px 0 0;
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+  }
+  .barn-roof {
+    width: 0; height: 0;
+    border-left: 56px solid transparent;
+    border-right: 56px solid transparent;
+    border-bottom: 44px solid #A83333;
+    position: absolute;
+    top: -44px; left: -6px;
+  }
+  .barn-window {
+    width: 18px; height: 18px;
+    background: #FFE8A0;
+    border: 2px solid #8B3A3A;
+    border-radius: 2px;
+    position: absolute;
+    top: 12px; left: 12px;
+  }
+  .barn-window.right { left: auto; right: 12px; }
+
+  /* Pond */
+  .pond {
+    position: absolute;
+    bottom: 34%;
+    left: 32%;
+    width: 130px; height: 50px;
+    background: radial-gradient(ellipse, #6EC6FF 60%, #5ABAFF 100%);
+    border-radius: 50%;
+    z-index: 3;
+    animation: pondShimmer 4s ease-in-out infinite;
+  }
+  .pond::after {
+    content: '';
+    position: absolute;
+    top: 18px; left: 22px;
+    width: 50px; height: 10px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+  }
+  @keyframes pondShimmer {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  /* Trees */
+  .tree {
+    position: absolute;
+    bottom: 37%;
+    z-index: 4;
+  }
+  .tree-trunk {
+    width: 14px; height: 30px;
+    background: #A0784A;
+    border-radius: 3px;
+    margin: 0 auto;
+  }
+  .tree-top {
+    width: 0; height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 55px solid #5BB85B;
+    margin: 0 auto;
+    position: relative;
+    top: 4px;
+  }
+  .tree-top::after {
+    content: '';
+    position: absolute;
+    top: 16px; left: -22px;
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-bottom: 42px solid #4CAF50;
+  }
+  .tree-1 { left: 5%; }
+  .tree-2 { left: 10%; }
+  .tree-3 { right: 20%; }
+
+  /* ── ANIMALS ── */
+
+  /* Sheep */
+  .sheep {
+    position: absolute;
+    bottom: 36%;
+    z-index: 6;
+    animation: sheepWalk linear infinite;
+    cursor: default;
+  }
+  .sheep-body {
+    width: 52px; height: 34px;
+    background: #f0efe8;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: inset 0 -4px 8px rgba(0,0,0,0.06);
+  }
+  .sheep-head {
+    width: 20px; height: 18px;
+    background: #e8e7e0;
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    top: -8px; right: -10px;
+  }
+  .sheep-ear {
+    width: 9px; height: 8px;
+    background: #dbd9d2;
+    border-radius: 50%;
+    position: absolute;
+    top: -4px; left: 2px;
+  }
+  .sheep-eye {
+    width: 4px; height: 4px;
+    background: #555;
+    border-radius: 50%;
+    position: absolute;
+    top: 5px; right: 3px;
+  }
+  .sheep-legs {
+    position: absolute;
+    bottom: -10px; left: 6px;
+    display: flex; gap: 6px;
+  }
+  .sheep-leg {
+    width: 6px; height: 12px;
+    background: #ccc;
+    border-radius: 3px;
+    animation: legSwing 0.6s ease-in-out infinite alternate;
+  }
+  .sheep-leg:nth-child(2) { animation-delay: 0.3s; }
+  .sheep-leg:nth-child(3) { animation-delay: 0.15s; }
+  .sheep-leg:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes legSwing {
+    from { transform: rotate(-8deg); }
+    to   { transform: rotate(8deg); }
+  }
+
+  .sheep-1 { left: 14%; animation-duration: 20s; animation-delay: 0s; }
+  .sheep-2 { left: 26%; animation-duration: 24s; animation-delay: -8s; }
+  .sheep-3 { left: 46%; animation-duration: 18s; animation-delay: -4s; }
+  .sheep-4 { left: 58%; animation-duration: 22s; animation-delay: -14s; }
+  .sheep-5 { left: 70%; animation-duration: 26s; animation-delay: -6s; }
+
+  @keyframes sheepWalk {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(60px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Ducks */
+  .duck {
+    position: absolute;
+    z-index: 7;
+    animation: duckWaddle 2.4s ease-in-out infinite;
+    cursor: default;
+  }
+  .duck-body {
+    width: 38px; height: 26px;
+    background: #f5f0e0;
+    border-radius: 50% 60% 50% 40%;
+    position: relative;
+  }
+  .duck-head {
+    width: 18px; height: 16px;
+    background: #f5f0e0;
+    border-radius: 50%;
+    position: absolute;
+    top: -12px; right: 0;
+  }
+  .duck-beak {
+    width: 10px; height: 5px;
+    background: #F5A623;
+    border-radius: 0 4px 4px 0;
+    position: absolute;
+    top: 5px; right: -9px;
+  }
+  .duck-eye {
+    width: 4px; height: 4px;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px; right: 2px;
+  }
+  .duck-wing {
+    width: 22px; height: 14px;
+    background: #e8e2cc;
+    border-radius: 50% 50% 50% 30%;
+    position: absolute;
+    top: 6px; left: 8px;
+  }
+  .duck-feet {
+    position: absolute;
+    bottom: -6px; left: 8px;
+    display: flex; gap: 10px;
+  }
+  .duck-foot {
+    width: 10px; height: 5px;
+    background: #F5A623;
+    border-radius: 0 4px 4px 2px;
+  }
+
+  .duck-1 { bottom: calc(34% + 10px); left: 34%; animation-delay: 0s; }
+  .duck-2 { bottom: calc(34% + 6px);  left: 40%; animation-delay: -1.2s; }
+
+  @keyframes duckWaddle {
+    0%,100% { transform: rotate(0deg) translateX(0); }
+    25%  { transform: rotate(-4deg) translateX(4px); }
+    75%  { transform: rotate(4deg)  translateX(-4px); }
+  }
+
+  /* Goat */
+  .goat {
+    position: absolute;
+    bottom: 35%;
+    left: 52%;
+    z-index: 6;
+    cursor: pointer;
+    transition: transform 0.2s;
+    animation: goatIdle 3s ease-in-out infinite;
+  }
+  .goat:hover { transform: scale(1.08); }
+  .goat-body {
+    width: 58px; height: 38px;
+    background: #F5E6C8;
+    border-radius: 50% 50% 40% 40%;
+    position: relative;
+  }
+  .goat-neck {
+    width: 16px; height: 20px;
+    background: #F5E6C8;
+    border-radius: 6px 6px 0 0;
+    position: absolute;
+    top: -16px; right: 8px;
+  }
+  .goat-head {
+    width: 24px; height: 22px;
+    background: #F5E6C8;
+    border-radius: 50%;
+    position: absolute;
+    top: -36px; right: 2px;
+  }
+  .goat-ear {
+    width: 10px; height: 14px;
+    background: #E8D0A8;
+    border-radius: 50%;
+    position: absolute;
+    top: -4px; left: -3px;
+    transform: rotate(-20deg);
+  }
+  .goat-ear.right { left: auto; right: -3px; transform: rotate(20deg); }
+  .goat-eye {
+    width: 4px; height: 4px;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 7px; right: 4px;
+  }
+  .goat-horn {
+    width: 6px; height: 12px;
+    background: #C8A97A;
+    border-radius: 3px;
+    position: absolute;
+    top: -12px; right: 6px;
+    transform: rotate(10deg);
+  }
+  .goat-horn.left { right: auto; left: 6px; transform: rotate(-10deg); }
+  .goat-beard {
+    width: 8px; height: 10px;
+    background: #EDD9A3;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -6px; right: 7px;
+  }
+  .goat-legs {
+    position: absolute;
+    bottom: -14px; left: 6px;
+    display: flex; gap: 8px;
+  }
+  .goat-leg {
+    width: 8px; height: 16px;
+    background: #E8D0A8;
+    border-radius: 4px;
+  }
+  .goat-bell {
+    display: inline-block;
+    font-size: 14px;
+    position: absolute;
+    bottom: -8px; right: 14px;
+    animation: bellRing 2s ease-in-out infinite;
+  }
+  @keyframes bellRing {
+    0%,100% { transform: rotate(0deg); }
+    20% { transform: rotate(-15deg); }
+    40% { transform: rotate(12deg); }
+    60% { transform: rotate(-8deg); }
+    80% { transform: rotate(5deg); }
+  }
+  @keyframes goatIdle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Birds */
+  .birds {
+    position: absolute;
+    top: 80px; left: 30%;
+    z-index: 8;
+    animation: birdsFly 12s linear infinite;
+  }
+  .bird {
+    display: inline-block;
+    width: 14px; height: 5px;
+    border-top: 2px solid #444;
+    border-radius: 50% 50% 0 0;
+    position: relative;
+    margin: 0 4px;
+  }
+  .bird::after {
+    content: '';
+    position: absolute;
+    top: -2px; left: 7px;
+    width: 7px; height: 5px;
+    border-top: 2px solid #444;
+    border-radius: 0 50% 0 0;
+  }
+  @keyframes birdsFly {
+    from { transform: translateX(-80px) translateY(0); }
+    50%  { transform: translateX(60px) translateY(-18px); }
+    to   { transform: translateX(180px) translateY(0); }
+  }
+
+  /* Wind lines */
+  .wind-lines {
+    position: absolute;
+    top: 30%; left: 10%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .wind-line {
+    height: 2px;
+    background: rgba(255,255,255,0.45);
+    border-radius: 2px;
+    margin: 8px 0;
+    animation: windBlow 3s ease-in-out infinite;
+  }
+  .wind-line:nth-child(1) { width: 44px; animation-delay: 0s; }
+  .wind-line:nth-child(2) { width: 28px; animation-delay: 0.4s; }
+  .wind-line:nth-child(3) { width: 36px; animation-delay: 0.8s; }
+  @keyframes windBlow {
+    0%,100% { transform: scaleX(1); opacity: 0.5; }
+    50% { transform: scaleX(1.3); opacity: 1; }
+  }
+
+  /* Flowers */
+  .flowers {
+    position: absolute;
+    bottom: 33%;
+    z-index: 5;
+    display: flex; gap: 12px;
+  }
+  .flower { font-size: 20px; animation: flowerSway 3s ease-in-out infinite; }
+  .flower:nth-child(2) { animation-delay: 0.5s; font-size: 16px; }
+  .flower:nth-child(3) { animation-delay: 1s; }
+  .flowers-left  { left: 20%; }
+  .flowers-right { right: 28%; }
+  @keyframes flowerSway {
+    0%,100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  /* Floating petals */
+  .petal {
+    position: absolute;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    animation: petalFall linear infinite;
+    z-index: 10;
+  }
+  @keyframes petalFall {
+    0%   { opacity: 0; transform: translateY(-10px) rotate(0deg); }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(80vh) rotate(360deg); }
+  }
+
+  /* ── HERO TEXT ── */
+  .hero-text {
+    position: absolute;
+    top: 28px; left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 12;
+    pointer-events: none;
+  }
+  .hero-text h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #5a3e28;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 12px rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+  }
+  .hero-text p {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+    color: #7a5c3e;
+    font-weight: 300;
+    text-shadow: 0 1px 8px rgba(255,255,255,0.6);
+  }
+
+  /* Goat caption bubble */
+  .goat-caption {
+    position: absolute;
+    bottom: calc(36% + 90px);
+    left: 48%;
+    background: #fff;
+    border-radius: 16px 16px 16px 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #6b4c2a;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+    z-index: 14;
+    max-width: 200px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .goat-caption:hover { transform: scale(1.04); }
+
+  /* scroll hint */
+  .scroll-hint {
+    position: absolute;
+    bottom: 18px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    text-align: center;
+    color: #7a5c3e;
+    font-size: 13px;
+    font-family: 'Nunito', sans-serif;
+    animation: bounce 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .scroll-hint span { display: block; font-size: 22px; }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── APOLOGY SECTION ── */
+  .apology-section {
+    background: #FFF8F0;
+    padding: 70px 24px 80px;
+    display: flex;
+    justify-content: center;
+  }
+  .apology-card {
+    max-width: 640px;
+    width: 100%;
+    background: #fff;
+    border-radius: 24px;
+    padding: 52px 52px 44px;
+    box-shadow: 0 8px 40px rgba(180,140,100,0.12);
+    border: 1px solid #f0dcc8;
+    position: relative;
+    overflow: hidden;
+  }
+  .apology-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #FFB347, #FF8FA0, #A8DADC, #8FD694);
+    border-radius: 24px 24px 0 0;
+  }
+  .apology-deco {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 8px;
+    letter-spacing: 6px;
+  }
+  .apology-title {
+    font-family: 'Lora', serif;
+    font-size: 1.7rem;
+    color: #5a3e28;
+    text-align: center;
+    margin-bottom: 36px;
+    font-weight: 400;
+    font-style: italic;
+  }
+  .apology-body {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    color: #6b4c2a;
+    line-height: 2;
+    white-space: pre-line;
+  }
+  .apology-body p + p { margin-top: 1.3em; }
+  .apology-close {
+    text-align: center;
+    margin-top: 38px;
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    color: #c05e7a;
+    font-style: italic;
+  }
+  .apology-petal-row {
+    text-align: center;
+    font-size: 22px;
+    margin-top: 14px;
+    letter-spacing: 4px;
+    opacity: 0.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #8FD694;
+    padding: 22px 0 18px;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    color: #3a6e40;
+  }
+
+  /* Bell popup */
+  .bell-popup {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    background: #fff;
+    border-radius: 20px;
+    padding: 36px 44px;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.18);
+    z-index: 100;
+    text-align: center;
+    max-width: 340px;
+    width: 90%;
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+    border: 1px solid #f0dcc8;
+  }
+  .bell-popup.show {
+    display: block;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .bell-popup-bell { font-size: 44px; margin-bottom: 14px; animation: bellRing 1.2s ease-in-out infinite; }
+  .bell-popup-title {
+    font-family: 'Lora', serif;
+    font-size: 1.25rem;
+    color: #5a3e28;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .bell-popup-msg {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: #7a5c3e;
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+  .bell-popup-close {
+    background: #FFB347;
+    color: #fff;
+    border: none;
+    padding: 10px 32px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .bell-popup-close:hover { background: #e8993a; transform: scale(1.04); }
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.28);
+    z-index: 99;
+  }
+  .overlay.show { display: block; }
+
+  @media (max-width: 600px) {
+    .apology-card { padding: 36px 24px 32px; }
+    .hero-text h1 { font-size: 1.7rem; }
+    .barn { right: 3%; }
+    .goat-caption { font-size: 11px; max-width: 150px; left: 44%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── SCENE ── -->
+<section class="scene" aria-label="Peaceful farm at sunset">
+
+  <div class="sun"></div>
+
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+
+  <div class="wind-lines">
+    <div class="wind-line"></div>
+    <div class="wind-line"></div>
+    <div class="wind-line"></div>
+  </div>
+
+  <div class="hero-text">
+    <h1>For Rithu 🌷</h1>
+    <p>A small peaceful farm and a sincere apology from my heart.</p>
+  </div>
+
+  <!-- Birds -->
+  <div class="birds">
+    <span class="bird"></span>
+    <span class="bird"></span>
+    <span class="bird"></span>
+  </div>
+
+  <!-- Grass -->
+  <div class="grass-hill"></div>
+
+  <!-- Barn -->
+  <div class="barn" aria-hidden="true">
+    <div class="barn-body">
+      <div class="barn-door"></div>
+      <div class="barn-window"></div>
+      <div class="barn-window right"></div>
+    </div>
+    <div class="barn-roof"></div>
+  </div>
+
+  <!-- Fence -->
+  <div class="fence" aria-hidden="true">
+    <div class="fence-post"></div>
+    <div class="fence-post"></div>
+    <div class="fence-post"></div>
+    <div class="fence-post"></div>
+    <div class="fence-post"></div>
+  </div>
+
+  <!-- Trees -->
+  <div class="tree tree-1" aria-hidden="true"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+  <div class="tree tree-2" aria-hidden="true"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+  <div class="tree tree-3" aria-hidden="true"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+
+  <!-- Pond -->
+  <div class="pond" aria-hidden="true"></div>
+
+  <!-- Flowers -->
+  <div class="flowers flowers-left" aria-hidden="true">
+    <span class="flower">🌸</span>
+    <span class="flower">🌼</span>
+    <span class="flower">🌸</span>
+  </div>
+  <div class="flowers flowers-right" aria-hidden="true">
+    <span class="flower">🌼</span>
+    <span class="flower">🌸</span>
+  </div>
+
+  <!-- 5 Sheep -->
+  <div class="sheep sheep-1" aria-hidden="true">
+    <div class="sheep-body">
+      <div class="sheep-head"><div class="sheep-ear"></div><div class="sheep-eye"></div></div>
+    </div>
+    <div class="sheep-legs">
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+    </div>
+  </div>
+  <div class="sheep sheep-2" aria-hidden="true">
+    <div class="sheep-body">
+      <div class="sheep-head"><div class="sheep-ear"></div><div class="sheep-eye"></div></div>
+    </div>
+    <div class="sheep-legs">
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+    </div>
+  </div>
+  <div class="sheep sheep-3" aria-hidden="true">
+    <div class="sheep-body">
+      <div class="sheep-head"><div class="sheep-ear"></div><div class="sheep-eye"></div></div>
+    </div>
+    <div class="sheep-legs">
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+    </div>
+  </div>
+  <div class="sheep sheep-4" aria-hidden="true">
+    <div class="sheep-body">
+      <div class="sheep-head"><div class="sheep-ear"></div><div class="sheep-eye"></div></div>
+    </div>
+    <div class="sheep-legs">
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+    </div>
+  </div>
+  <div class="sheep sheep-5" aria-hidden="true">
+    <div class="sheep-body">
+      <div class="sheep-head"><div class="sheep-ear"></div><div class="sheep-eye"></div></div>
+    </div>
+    <div class="sheep-legs">
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+      <div class="sheep-leg"></div><div class="sheep-leg"></div>
+    </div>
+  </div>
+
+  <!-- 2 Ducks near pond -->
+  <div class="duck duck-1" aria-hidden="true">
+    <div class="duck-body">
+      <div class="duck-wing"></div>
+      <div class="duck-head">
+        <div class="duck-beak"></div>
+        <div class="duck-eye"></div>
+      </div>
+    </div>
+    <div class="duck-feet">
+      <div class="duck-foot"></div><div class="duck-foot"></div>
+    </div>
+  </div>
+  <div class="duck duck-2" aria-hidden="true">
+    <div class="duck-body">
+      <div class="duck-wing"></div>
+      <div class="duck-head">
+        <div class="duck-beak"></div>
+        <div class="duck-eye"></div>
+      </div>
+    </div>
+    <div class="duck-feet">
+      <div class="duck-foot"></div><div class="duck-foot"></div>
+    </div>
+  </div>
+
+  <!-- Goat -->
+  <div class="goat" id="goat" role="button" aria-label="Click the goat's bell" tabindex="0">
+    <div class="goat-body">
+      <div class="goat-neck">
+        <div class="goat-head">
+          <div class="goat-ear"></div>
+          <div class="goat-ear right"></div>
+          <div class="goat-horn left"></div>
+          <div class="goat-horn"></div>
+          <div class="goat-eye"></div>
+          <div class="goat-beard"></div>
+        </div>
+      </div>
+    </div>
+    <div class="goat-legs">
+      <div class="goat-leg"></div><div class="goat-leg"></div>
+      <div class="goat-leg"></div><div class="goat-leg"></div>
+    </div>
+    <div class="goat-bell">🔔</div>
+  </div>
+
+  <!-- Goat speech bubble -->
+  <div class="goat-caption" id="goatCaption" role="button" tabindex="0">
+    🔔 Even the little goat is ringing its bell to say...<br>"I'm sorry, Rithu."
+  </div>
+
+  <div class="scroll-hint">
+    Scroll down for a message<br><span>↓</span>
+  </div>
+</section>
+
+<!-- ── APOLOGY ── -->
+<section class="apology-section" aria-label="Apology letter">
+  <div class="apology-card">
+    <div class="apology-deco">🌿 🌸 🌿</div>
+    <h2 class="apology-title">Dear Rithu,</h2>
+    <div class="apology-body">
+<p>I want to apologize from my heart.</p>
+
+<p>Sometimes I let my fears and overthinking take control of my thoughts. I became scared that one day you might leave, and because of that fear, I ended up thinking things that were unfair and wrong.</p>
+
+<p>You never deserved those thoughts.</p>
+
+<p>The truth is that you mean a lot to me, and my fear came from caring, not from a lack of trust. But I understand that fear is never an excuse.</p>
+
+<p>I'm sorry for every thought or feeling that may have hurt you. You deserve understanding, trust, and kindness.</p>
+
+<p>Just like this little farm is peaceful and calm, I hope my heart can learn to be the same.</p>
+
+<p>Thank you for being with me even when I was wrong, Rithu.</p>
+    </div>
+    <div class="apology-close">🌸 I'm sorry.</div>
+    <div class="apology-petal-row">🌷 🌸 🌼 🌸 🌷</div>
+  </div>
+</section>
+
+<footer>
+  Made with care, just for my Rithu - by ur baka
+</footer>
+
+<!-- Bell popup -->
+<div class="overlay" id="overlay"></div>
+<div class="bell-popup" id="bellPopup" role="dialog" aria-modal="true" aria-label="A message from the goat">
+  <div class="bell-popup-bell">🔔</div>
+  <div class="bell-popup-title">Ding Ding!</div>
+  <div class="bell-popup-msg">
+    Rithu, I'm sorry.<br>
+    I hurted u so much<br>and I was in guilty. 🌸
+  </div>
+  <button class="bell-popup-close" id="closePopup">Close ✕</button>
+</div>
+
+<!-- Floating petals -->
+<div id="petals"></div>
+
+<script>
+  // Floating petals
+  const petalContainer = document.getElementById('petals');
+  const petalEmojis = ['🌸','🌼','🌷','✿'];
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[i % petalEmojis.length];
+    p.style.left = (Math.random() * 95) + 'vw';
+    p.style.top = '-30px';
+    const dur = 8 + Math.random() * 12;
+    p.style.animationDuration = dur + 's';
+    p.style.animationDelay = (Math.random() * 14) + 's';
+    petalContainer.appendChild(p);
+  }
+
+  // Bell click
+  function openBell() {
+    document.getElementById('bellPopup').classList.add('show');
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeBell() {
+    document.getElementById('bellPopup').classList.remove('show');
+    document.getElementById('overlay').classList.remove('show');
+  }
+  document.getElementById('goat').addEventListener('click', openBell);
+  document.getElementById('goatCaption').addEventListener('click', openBell);
+  document.getElementById('closePopup').addEventListener('click', closeBell);
+  document.getElementById('overlay').addEventListener('click', closeBell);
+  document.getElementById('goat').addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') openBell(); });
+  document.getElementById('goatCaption').addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') openBell(); });
+</script>
+
+</body>
+</html>
